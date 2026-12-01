@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <title>Barbearia do Barão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">💈 Barbearia do Barão</span>
+    <a href="admin.html" class="topbar-btn">🔒 Admin</a>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="tab-inicio" class="tab active">
+      <div class="hero">
+        <h1>Estilo, navalha<br />e respeito.</h1>
+        <p>Veja os horários livres e agende em poucos toques.</p>
+        <button class="btn primary" data-goto="horarios">Ver horários</button>
+      </div>
+
+      <h2 class="section-title">Nossos barbeiros</h2>
+      <div class="barbers">
+        <div class="barber-card">
+          <div class="avatar">B</div>
+          <h3>Barão</h3>
+          <p>Barbeiro do Gui</p>
+        </div>
+        <div class="barber-card">
+          <div class="avatar">G</div>
+          <h3>Guilherme</h3>
+          <p>Cliente do Barão</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Serviços e preços</h2>
+      <ul class="card price-list" id="lista-precos"></ul>
+    </section>
+
+    <!-- HORÁRIOS DISPONÍVEIS -->
+    <section id="tab-horarios" class="tab">
+      <h2 class="section-title">Horários disponíveis</h2>
+      <div class="days-scroller" id="disp-dias"></div>
+      <div class="legend">
+        <span><i class="lg-livre"></i>Livre</span>
+        <span><i class="lg-ocupado"></i>Ocupado</span>
+        <span><i class="lg-bloq"></i>Indisponível</span>
+      </div>
+      <p class="hint mb">Toque num horário livre para agendar.</p>
+      <div id="disp"></div>
+    </section>
+
+    <!-- AGENDAR -->
+    <section id="tab-agendar" class="tab">
+      <h2 class="section-title">Agendar horário</h2>
+      <div id="form-container"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-goto="inicio" class="active"><span>🏠</span>Início</button>
+    <button data-goto="horarios"><span>🕒</span>Horários</button>
+    <button data-goto="agendar"><span>➕</span>Agendar</button>
+  </nav>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

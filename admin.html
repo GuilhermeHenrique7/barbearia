@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="robots" content="noindex" />
+  <title>Admin · Barbearia do Barão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= LOGIN ================= -->
+  <div id="login-view" class="login-wrap">
+    <form id="form-login" class="card form login-card" autocomplete="on">
+      <div class="avatar">💈</div>
+      <h2 class="section-title center">Área do Administrador</h2>
+      <label>Usuário
+        <input name="usuario" required autocomplete="username" autocapitalize="none" />
+      </label>
+      <label>Senha
+        <div class="pass">
+          <input name="senha" type="password" required autocomplete="current-password" />
+          <button type="button" id="ver-senha" aria-label="Mostrar senha">👁️</button>
+        </div>
+      </label>
+      <button class="btn primary" type="submit" id="btn-entrar">Entrar</button>
+      <p class="hint hidden" id="dica-login">Primeiro acesso: usuário <b>admin</b> e senha <b>barao123</b>. Troque na aba "Conta".</p>
+      <a href="index.html" class="link">← Voltar ao site</a>
+    </form>
+  </div>
+
+  <!-- ================= PAINEL ================= -->
+  <div id="admin-view" class="hidden">
+    <header class="topbar">
+      <span class="logo">💈 Painel Admin</span>
+      <button class="topbar-btn" id="btn-sair">Sair ⎋</button>
+    </header>
+
+    <main>
+      <!-- AGENDA (Read / Delete) -->
+      <section id="tab-agenda" class="tab active">
+        <div class="stats" id="stats"></div>
+        <h2 class="section-title">Agendamentos</h2>
+        <div class="filters">
+          <input id="busca" type="search" placeholder="🔍 Buscar cliente ou telefone..." />
+          <div class="chips small" id="filtro-barbeiro">
+            <input type="radio" name="fb" id="fb0" value="" checked /><label for="fb0">Todos</label>
+            <input type="radio" name="fb" id="fb1" value="Barão" /><label for="fb1">Barão</label>
+            <input type="radio" name="fb" id="fb2" value="Guilherme" /><label for="fb2">Guilherme</label>
+          </div>
+          <select id="filtro-periodo">
+            <option value="hoje">Hoje</option>
+            <option value="proximos" selected>Próximos</option>
+            <option value="passados">Passados</option>
+            <option value="todos">Todos</option>
+          </select>
+        </div>
+        <ul id="lista-agendamentos" class="list"></ul>
+      </section>
+
+      <!-- NOVO / EDITAR (Create / Update) -->
+      <section id="tab-agendar" class="tab">
+        <h2 class="section-title" id="form-title">Novo agendamento</h2>
+        <div id="form-container"></div>
+      </section>
+
+      <!-- HORÁRIOS -->
+      <section id="tab-horarios" class="tab">
+        <h2 class="section-title">Horários do dia</h2>
+        <div class="days-scroller" id="disp-dias"></div>
+        <div class="legend">
+          <span><i class="lg-livre"></i>Livre</span>
+          <span><i class="lg-ocupado"></i>Ocupado</span>
+          <span><i class="lg-bloq"></i>Bloqueado</span>
+        </div>
+        <p class="hint mb">Toque num horário livre para agendar, ou num ocupado para editar.</p>
+        <div id="disp"></div>
+
+        <h2 class="section-title">Expediente</h2>
+        <div id="cfg-horarios"></div>
+
+        <h2 class="section-title">Folgas e bloqueios</h2>
+        <form id="form-bloqueio" class="card form mb" autocomplete="off">
+          <input type="hidden" name="id" />
+          <label>Barbeiro
+            <select name="barbeiro">
+              <option value="Todos">Todos (barbearia fechada)</option>
+              <option value="Barão">Barão</option>
+              <option value="Guilherme">Guilherme</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Data <input type="date" name="data" required /></label>
+            <label>Hora <input type="time" name="hora" /></label>
+          </div>
+          <p class="hint">Deixe a hora vazia para bloquear o dia inteiro.</p>
+          <label>Motivo <input name="motivo" placeholder="Ex: Feriado, consulta médica..." /></label>
+          <button class="btn primary" type="submit" id="bl-submit">Adicionar bloqueio</button>
+          <button class="btn ghost hidden" type="button" id="bl-cancelar">Cancelar edição</button>
+        </form>
+        <ul id="lista-bloqueios" class="list"></ul>
+      </section>
+
+      <!-- SERVIÇOS (CRUD) -->
+      <section id="tab-servicos" class="tab">
+        <h2 class="section-title">Serviços</h2>
+        <form id="form-servico" class="card form inline mb" autocomplete="off">
+          <input type="hidden" name="id" />
+          <input name="nome" required placeholder="Nome do serviço" />
+          <input name="preco" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="Preço (R$)" />
+          <button class="btn primary" type="submit" id="sv-submit">Adicionar</button>
+        </form>
+        <ul id="lista-servicos" class="list"></ul>
+      </section>
+
+      <!-- CONTA -->
+      <section id="tab-conta" class="tab">
+        <h2 class="section-title">Login e senha</h2>
+        <form id="form-conta" class="card form mb" autocomplete="off">
+          <label>Novo usuário <input name="usuario" required autocapitalize="none" /></label>
+          <label>Senha atual <input name="atual" type="password" required autocomplete="current-password" /></label>
+          <label>Nova senha <input name="nova" type="password" minlength="6" required autocomplete="new-password" /></label>
+          <label>Confirmar nova senha <input name="confirma" type="password" minlength="6" required autocomplete="new-password" /></label>
+          <button class="btn primary" type="submit">Salvar</button>
+        </form>
+
+        <h2 class="section-title">Backup dos dados</h2>
+        <div class="card form mb">
+          <p class="hint">Os dados ficam salvos neste navegador. Faça backup para não perder nada ou para levar a outro aparelho.</p>
+          <button class="btn ghost" id="btn-exportar">⬇️ Baixar backup</button>
+          <label class="btn ghost file-btn">⬆️ Restaurar backup
+            <input type="file" id="input-importar" accept="application/json" hidden />
+          </label>
+        </div>
+
+        <button class="btn danger" id="btn-sair2">Sair do painel</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-goto="agenda" class="active"><span>📅</span>Agenda</button>
+      <button data-goto="agendar"><span>➕</span>Novo</button>
+      <button data-goto="horarios"><span>🕒</span>Horários</button>
+      <button data-goto="servicos"><span>✂️</span>Serviços</button>
+      <button data-goto="conta"><span>👤</span>Conta</button>
+    </nav>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
