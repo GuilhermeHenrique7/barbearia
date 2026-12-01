@@ -60,12 +60,24 @@
       <h2 class="section-title">Agendar horário</h2>
       <div id="form-container"></div>
     </section>
+    <!-- MEUS CORTES -->
+    <section id="tab-meus" class="tab">
+      <h2 class="section-title">Meus cortes</h2>
+      <form id="form-meus" class="card form mb" autocomplete="off">
+        <label>Seu telefone
+          <input name="telefone" type="tel" inputmode="tel" required placeholder="(11) 99999-9999" />
+        </label>
+        <button class="btn primary" type="submit">Ver meus agendamentos</button>
+      </form>
+      <ul id="lista-meus" class="list"></ul>
+    </section>
   </main>
 
   <nav class="bottom-nav">
     <button data-goto="inicio" class="active"><span>🏠</span>Início</button>
     <button data-goto="horarios"><span>🕒</span>Horários</button>
     <button data-goto="agendar"><span>➕</span>Agendar</button>
+    <button data-goto="meus"><span>✂️</span>Meus cortes</button>
   </nav>
 
   <script src="common.js"></script>
